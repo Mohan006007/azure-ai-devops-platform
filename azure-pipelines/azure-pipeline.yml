@@ -1,0 +1,15 @@
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+
+- task: Docker@2
+  inputs:
+    containerRegistry: 'acr-service-connection'
+    repository: 'irmai-backend'
+    command: 'buildAndPush'
+    Dockerfile: '**/Dockerfile'
+    tags: latest
